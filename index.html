@@ -19,18 +19,19 @@ html,body{min-height:100%}
 body{font-family:'Poppins',sans-serif;color:var(--text);background:var(--bg);
   background-image:radial-gradient(900px 500px at 15% -10%,#2a1a4d 0,transparent 60%),radial-gradient(700px 500px at 100% 100%,#1d1236 0,transparent 60%);
   background-attachment:fixed;padding:20px 0 40px}
-.wrap{width:calc(100% - 40px);max-width:1480px;width:min(1480px,calc(100% - 40px));margin:0 auto;display:grid;gap:24px}
-header{display:flex;align-items:center;justify-content:space-between;gap:16px;background:linear-gradient(110deg,#241A3A,#1B1429);border:2px solid var(--border);border-radius:18px;padding:12px 20px}
+.wrap{width:calc(100% - 40px);max-width:1480px;width:min(1480px,calc(100% - 40px));margin:0 auto;display:grid;grid-gap:24px;gap:24px}
+header{display:flex;align-items:center;justify-content:space-between;background:linear-gradient(110deg,#241A3A,#1B1429);border:2px solid var(--border);border-radius:18px;padding:12px 20px}
 .logo{font-family:'League Spartan',sans-serif;font-weight:800;font-size:32px;font-size:clamp(22px,3.4vw,38px);letter-spacing:.02em;text-transform:uppercase}
 .logo b{background:linear-gradient(135deg,var(--acc1),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.hbtns{display:flex;gap:10px}
+.hbtns{display:flex}
+.hbtns .ib+.ib{margin-left:10px}
 .ib{width:44px;height:44px;border-radius:12px;border:0;cursor:pointer;color:#fff;font-size:18px;display:grid;place-items:center;background:var(--dark);border:2px solid var(--border);transition:.2s}
 .ib:hover{border-color:var(--acc2);box-shadow:0 3px 12px rgba(134,71,228,.26)}
 .ib.on{background:linear-gradient(135deg,var(--acc1),var(--acc2));border-color:transparent}
-main{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:24px;align-items:start}
+main{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);grid-gap:24px;gap:24px;align-items:start}
 .card{background:linear-gradient(110deg,#241A3A,#1B1429);border:2px solid var(--border);border-radius:18px;padding:18px;min-width:0}
 .pill{display:inline-block;background:linear-gradient(135deg,var(--acc1),var(--acc2));border-radius:99px;padding:4px 14px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}
-.stage{display:grid;justify-items:center;gap:14px}
+.stage{display:grid;justify-items:center;grid-gap:14px;gap:14px}
 .ball{width:280px;height:280px;width:min(280px,70vw);height:min(280px,70vw);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;position:relative;
   background:radial-gradient(circle at 32% 28%,#fff 0,var(--bc,#8647E4) 0,var(--bc,#8647E4) 100%);
   box-shadow:inset -18px -22px 40px rgba(0,0,0,.45),0 0 60px rgba(134,71,228,.55);
@@ -48,26 +49,29 @@ main{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:24px;a
 @keyframes pop{0%{transform:scale(.3) rotate(-40deg);opacity:0}100%{transform:none;opacity:1}}
 .ball.empty .in{color:#c9c0dd}
 .say{color:var(--muted);font-size:14px;text-align:center;min-height:21px}
-.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
-.btn{border:0;border-radius:12px;padding:13px 14px;font:600 15px 'Poppins';color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px;transition:.15s;background:var(--dark);border:2px solid var(--border)}
+.btns{display:grid;grid-template-columns:1fr 1fr;grid-gap:10px;gap:10px;width:100%}
+.btn{border:0;border-radius:12px;padding:13px 14px;font:600 15px 'Poppins';color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.15s;background:var(--dark);border:2px solid var(--border)}
 .btn:hover{border-color:var(--acc2);box-shadow:0 3px 12px rgba(134,71,228,.26)}
 .btn.main{grid-column:1/-1;font-size:20px;padding:17px;background:linear-gradient(135deg,var(--acc1),var(--acc2));border:0;box-shadow:0 4px 0 #5a2bb0;text-transform:uppercase;letter-spacing:.04em}
 .btn.main:hover{transform:translateY(-2px);filter:brightness(1.08)}
 .btn.main:active{transform:translateY(2px);box-shadow:0 1px 0 #5a2bb0}
 .btn.danger:hover{border-color:#FF7A1A}
 .btn:disabled{opacity:.45;pointer-events:none}
-.stats{display:flex;justify-content:space-between;width:100%;gap:8px}
+.stats{display:flex;justify-content:space-between;width:100%}
+.stats .chip+.chip{margin-left:8px}
+.btn i{margin-right:9px}
 .chip{flex:1;background:var(--dark);border:2px solid var(--border);border-radius:99px;padding:6px 12px;text-align:center;font-size:13px;color:var(--muted)}
 .chip b{color:#fff;font-size:16px}
 /* tablero */
-.board{display:grid;gap:7px}
-.row{display:grid;grid-template-columns:44px repeat(15,minmax(0,1fr));gap:6px;align-items:center}
+.board{display:grid;grid-gap:7px;gap:7px}
+.row{display:grid;grid-template-columns:44px repeat(15,minmax(0,1fr));grid-gap:6px;gap:6px;align-items:center}
 .rl{height:100%;min-height:38px;border-radius:10px;display:grid;place-items:center;font:800 22px 'League Spartan';color:#fff;background:var(--c)}
 .cell{aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font:700 14px 'Poppins';font:700 clamp(10px,1.35vw,17px) 'Poppins';color:#6f6488;background:var(--dark);border:2px solid var(--border);transition:.3s}
 .cell.hit{background:var(--c);color:#fff;border-color:transparent;box-shadow:0 0 14px rgba(255,255,255,.35);box-shadow:0 0 14px color-mix(in srgb,var(--c) 60%,transparent)}
 .cell.last{outline:3px solid #fff;outline-offset:2px;animation:pulse 1.2s infinite}
 @keyframes pulse{50%{outline-color:transparent}}
-.recent{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.recent{display:flex;flex-wrap:wrap;margin-top:6px}
+.recent .mini{margin:0 10px 10px 0}
 .mini{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:var(--c);font:800 15px 'League Spartan';line-height:1;text-align:center;box-shadow:inset -5px -6px 10px rgba(0,0,0,.35)}
 .mini small{display:block;font-size:11px;opacity:.9}
 .mini span{font-size:20px}
@@ -79,7 +83,7 @@ main{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:24px;a
 .ph{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
 .ph h2{font:800 24px 'League Spartan';text-transform:uppercase}
 .ph h2 b{color:var(--accText)}
-.opt{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:11px 0;border-bottom:1px solid var(--border);font-size:14px}
+.opt{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid var(--border);font-size:14px}
 .opt small{display:block;color:var(--muted);font-size:12px}
 select,input[type=number]{background:var(--dark);color:#fff;border:2px solid var(--border);border-radius:10px;padding:8px 10px;font:500 14px 'Poppins';max-width:200px}
 input[type=range]{accent-color:var(--acc2);width:150px}
@@ -91,28 +95,30 @@ input[type=range]{accent-color:var(--acc2);width:150px}
 .sw input:checked+i::after{left:25px}
 .win{text-align:center}
 .win p{color:var(--muted);margin:6px 0 16px;font-size:14px}
-.wbtns{display:grid;gap:10px}
-.col{display:grid;gap:24px;min-width:0}
-.padd{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
-.padd input{flex:1;min-width:180px;background:var(--dark);color:#fff;border:2px solid var(--border);border-radius:12px;padding:12px 14px;font:500 15px 'Poppins'}
+.wbtns{display:grid;grid-gap:10px;gap:10px}
+.col{display:grid;grid-gap:24px;gap:24px;min-width:0}
+.padd{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-gap:10px;grid-gap:10px;gap:10px;margin-bottom:14px}
+.padd input{min-width:0;background:var(--dark);color:#fff;border:2px solid var(--border);border-radius:12px;padding:12px 14px;font:500 15px 'Poppins'}
 .padd input:focus{outline:0;border-color:var(--acc2)}
-.plist{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
-.pc{background:var(--dark);border:2px solid var(--border);border-radius:16px;padding:12px 14px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:center;min-width:0}
+.plist{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));grid-gap:12px;gap:12px}
+.pc{background:var(--dark);border:2px solid var(--border);border-radius:16px;padding:12px 14px;display:grid;grid-template-columns:auto minmax(0,1fr);grid-gap:4px;gap:4px 12px;align-items:center;min-width:0}
 .pc.lead{border-color:var(--warn);box-shadow:0 3px 12px rgba(245,158,43,.22)}
 .pc .tr{grid-row:1/4;width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,var(--acc1),var(--acc2));font:800 24px 'League Spartan';line-height:1}
 .pc.lead .tr{background:linear-gradient(135deg,#F59E2B,#F7BE4A);color:#3A1500}
 .pc .nm{font-weight:700;font-size:16px;overflow-wrap:break-word;min-width:0;line-height:1.2}
 .pc .rd{font-size:12px;color:var(--muted);grid-column:2;grid-row:2;min-width:0}
-.pc .xs{grid-column:2;grid-row:3;display:flex;gap:6px;margin-top:6px}
+.pc .xs{grid-column:2;grid-row:3;display:flex;margin-top:6px}
+.pc .xs button+button{margin-left:6px}
+.opt>*+*{margin-left:14px}
 .pc .xs button{width:38px;height:38px;border-radius:10px;border:2px solid var(--border);background:var(--card2);color:var(--muted);cursor:pointer;font-size:14px}
 .pc .xs button:hover{border-color:var(--acc2);color:#fff}
-.who{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-bottom:14px}
+.who{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));grid-gap:8px;gap:8px;margin-bottom:14px}
 .who .btn.sel{background:linear-gradient(135deg,#F59E2B,#F7BE4A);border-color:transparent;color:#3A1500}
 .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--card2);border:2px solid var(--border);border-radius:99px;padding:10px 20px;font-size:14px;opacity:0;pointer-events:none;transition:.3s;z-index:20}
 .toast.show{opacity:1}
 @media(max-width:1000px){
   main{grid-template-columns:minmax(0,1fr)}
-  .row{grid-template-columns:30px repeat(15,minmax(0,1fr));gap:3px}
+  .row{grid-template-columns:30px repeat(15,minmax(0,1fr));grid-gap:3px;gap:3px}
   .rl{font-size:16px;border-radius:8px;min-height:0}
   .cell{border-width:1px;font-size:8px}
 }
@@ -186,7 +192,7 @@ input[type=range]{accent-color:var(--acc2);width:150px}
   <div class="opt"><span>Decir cifras sueltas<small>Solo con la voz del dispositivo</small></span><label class="sw"><input type="checkbox" id="oDigits"><i></i></label></div>
   <div class="opt"><span>Segundos entre fichas<small>Modo automático</small></span><input type="number" id="oSecs" min="6" max="60"></div>
   <div class="opt"><span>Sonido de bolitas</span><label class="sw"><input type="checkbox" id="oSfx"><i></i></label></div>
-  <div style="display:grid;gap:10px;margin-top:16px">
+  <div style="display:grid;grid-gap:10px;gap:10px;margin-top:16px">
     <button class="btn" id="bTest"><i class="fa-solid fa-volume-high"></i> Probar voz</button>
     <button class="btn danger" id="bReset"><i class="fa-solid fa-broom"></i> Empezar todo de cero</button>
   </div>
@@ -357,7 +363,7 @@ $('bCfg').onclick=function(){ fillCfg(); open('mCfg'); };
 document.querySelectorAll('[data-close]').forEach(function(b){ b.onclick=closeAll; });
 document.querySelectorAll('.modal').forEach(function(m){ m.onclick=function(e){ if(e.target===m) closeAll(); }; });
 $('bVoice').onclick=function(){ S.cfg.voice=!S.cfg.voice; if(!S.cfg.voice){ stopAudio(); if(window.speechSynthesis) speechSynthesis.cancel(); } save(); render(); };
-$('bFull').onclick=function(){ if(document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen(); };
+$('bFull').onclick=function(){ var d=document,e=d.documentElement; try{ if(d.fullscreenElement||d.webkitFullscreenElement){ (d.exitFullscreen||d.webkitExitFullscreen).call(d); } else { var f=e.requestFullscreen||e.webkitRequestFullscreen; if(f) f.call(e); else toast('Este navegador no permite pantalla completa (prueba F11)'); } }catch(x){} };
 $('oRec').onchange=function(){ S.cfg.recorded=this.checked; save(); };
 $('oVoice').onchange=function(){ S.cfg.voice=this.checked; save(); render(); };
 $('oVoiceSel').onchange=function(){ S.cfg.voiceName=this.value; save(); };
