@@ -19,14 +19,13 @@ html,body{min-height:100%}
 body{font-family:'Poppins',sans-serif;color:var(--text);background:var(--bg);
   background-image:radial-gradient(900px 500px at 15% -10%,#2a1a4d 0,transparent 60%),radial-gradient(700px 500px at 100% 100%,#1d1236 0,transparent 60%);
   background-attachment:fixed;padding:20px 0 40px}
-.wrap{width:calc(100% - 40px);max-width:1480px;width:min(1480px,calc(100% - 40px));margin:0 auto;display:grid;grid-gap:24px;gap:24px}
-header{display:flex;align-items:center;justify-content:space-between;background:linear-gradient(110deg,#241A3A,#1B1429);border:2px solid var(--border);border-radius:18px;padding:12px 20px}
+.wrap{position:relative;width:calc(100% - 40px);max-width:1480px;width:min(1480px,calc(100% - 40px));margin:0 auto;display:grid;grid-gap:24px;gap:24px}
+header{position:absolute;top:12px;right:14px;z-index:5;display:flex}
 .logo{font-family:'League Spartan',sans-serif;font-weight:800;font-size:32px;font-size:clamp(22px,3.4vw,38px);letter-spacing:.02em;text-transform:uppercase}
 .logo b{background:linear-gradient(135deg,var(--acc1),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
 .hbtns{display:flex}
 .hbtns .ib+.ib{margin-left:10px}
-.ib{width:44px;height:44px;border-radius:12px;border:0;cursor:pointer;color:#fff;font-size:18px;display:grid;place-items:center;background:var(--dark);border:2px solid var(--border);transition:.2s}
-.ib:hover{border-color:var(--acc2);box-shadow:0 3px 12px rgba(134,71,228,.26)}
+.ib{width:38px;height:38px;border-radius:12px;border:0;cursor:pointer;color:#fff;font-size:18px;display:grid;place-items:center;background:var(--dark);border:2px solid var(--border);transition:.2s}
 .ib.on{background:linear-gradient(135deg,var(--acc1),var(--acc2));border-color:transparent}
 main{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);grid-gap:24px;gap:24px;align-items:start}
 .card{background:linear-gradient(110deg,#241A3A,#1B1429);border:2px solid var(--border);border-radius:18px;padding:18px;min-width:0}
@@ -51,11 +50,8 @@ main{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);grid-gap:2
 .say{color:var(--muted);font-size:14px;text-align:center;min-height:21px}
 .btns{display:grid;grid-template-columns:1fr 1fr;grid-gap:10px;gap:10px;width:100%}
 .btn{border:0;border-radius:12px;padding:13px 14px;font:600 15px 'Poppins';color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.15s;background:var(--dark);border:2px solid var(--border)}
-.btn:hover{border-color:var(--acc2);box-shadow:0 3px 12px rgba(134,71,228,.26)}
 .btn.main{grid-column:1/-1;font-size:20px;padding:17px;background:linear-gradient(135deg,var(--acc1),var(--acc2));border:0;box-shadow:0 4px 0 #5a2bb0;text-transform:uppercase;letter-spacing:.04em}
-.btn.main:hover{transform:translateY(-2px);filter:brightness(1.08)}
 .btn.main:active{transform:translateY(2px);box-shadow:0 1px 0 #5a2bb0}
-.btn.danger:hover{border-color:#FF7A1A}
 .btn:disabled{opacity:.45;pointer-events:none}
 .stats{display:flex;justify-content:space-between;width:100%}
 .stats .chip+.chip{margin-left:8px}
@@ -111,7 +107,6 @@ input[type=range]{accent-color:var(--acc2);width:150px}
 .pc .xs button+button{margin-left:6px}
 .opt>*+*{margin-left:14px}
 .pc .xs button{width:38px;height:38px;border-radius:10px;border:2px solid var(--border);background:var(--card2);color:var(--muted);cursor:pointer;font-size:14px}
-.pc .xs button:hover{border-color:var(--acc2);color:#fff}
 .who{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));grid-gap:8px;gap:8px;margin-bottom:14px}
 .who .btn.sel{background:linear-gradient(135deg,#F59E2B,#F7BE4A);border-color:transparent;color:#3A1500}
 .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--card2);border:2px solid var(--border);border-radius:99px;padding:10px 20px;font-size:14px;opacity:0;pointer-events:none;transition:.3s;z-index:20}
@@ -130,12 +125,21 @@ input[type=range]{accent-color:var(--acc2);width:150px}
   .mini{width:50px;height:50px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* ajuste a la pantalla (TV y ordenador): todo cabe sin desplazar */
+.fit,.fit body{overflow:hidden;height:100%}
+.fit body{padding:0}
+.fit .wrap{position:absolute;max-width:none;margin:0;-webkit-transform-origin:0 0;transform-origin:0 0}
+.fit main{grid-template-columns:minmax(0,420px) minmax(0,1fr)}
+.fit .row{grid-template-columns:44px repeat(15,minmax(0,1fr));grid-gap:6px;gap:6px}
+.fit .rl{font-size:22px;border-radius:10px;min-height:38px}
+.fit .cell{border-width:2px;font-size:15px}
+.fit .cell::after{content:none}
+.fit .mini{width:58px;height:58px}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <div class="logo">Bingo <b>Familiar</b></div>
     <div class="hbtns">
       <button class="ib on" id="bVoice" title="Voz"><i class="fa-solid fa-volume-high"></i></button>
       <button class="ib" id="bFull" title="Pantalla completa"><i class="fa-solid fa-expand"></i></button>
@@ -316,6 +320,7 @@ function renderPlayers(){ var L=$('plist'); L.innerHTML=''; var max=0; S.players
     d.appendChild(x);
     var w=document.createElement('div'); w.className='rd'; w.textContent=p.wins.length?'Rondas: '+p.wins.join(', '):'Aún sin victorias'; d.appendChild(w);
     L.appendChild(d); });
+  if(window.requestAnimationFrame) requestAnimationFrame(fit);
   $('pHint').textContent=S.players.length?'':'Escribe los nombres de quienes juegan. Cuando alguien gane, pulsa ¡Hay ganador! y elige quién.'; }
 function addPlayer(){ var v=$('pName').value.trim(); if(!v) return; if(S.players.some(function(p){return p.name.toLowerCase()===v.toLowerCase()})){ toast('Ese nombre ya está'); return; }
   S.players.push({name:v,wins:[]}); $('pName').value=''; save(); renderPlayers(); $('pName').focus(); }
@@ -377,11 +382,20 @@ $('bReset').onclick=function(){ if(this.dataset.s!=='1'){ this.dataset.s='1'; th
 document.addEventListener('keydown',function(e){ if(e.target.tagName==='INPUT'||e.target.tagName==='SELECT') return;
   if(e.code==='Space'){ e.preventDefault(); draw(); } else if(e.key==='r'||e.key==='R') repeat(); else if(e.key==='Escape') closeAll(); });
 
+function fit(){ var w=window.innerWidth,h=window.innerHeight,wrap=document.querySelector('.wrap'),root=document.documentElement;
+  if(w<900||w<h*1.15){ if(root.className.indexOf('fit')>=0){ root.className=root.className.replace(/\bfit\b/,'').replace(/\s+$/,''); wrap.removeAttribute('style'); squares(); } return; }
+  if(root.className.indexOf('fit')<0) root.className=(root.className+' fit').replace(/^\s+/,'');
+  var m=16, s=Math.min(1.8,Math.max(.4,w/1480)), hh=0, i;
+  for(i=0;i<8;i++){ wrap.style.width=(w/s-2*m)+'px'; squares(); hh=wrap.offsetHeight;
+    var ns=Math.min(1.8,w/1100,h/(hh+2*m)); ns=Math.max(.4,ns); if(Math.abs(ns-s)<.005) break; s=(s+ns)/2; }
+  wrap.style.width=(w/s-2*m)+'px'; squares(); hh=wrap.offsetHeight;
+  var t='scale('+s+')'; wrap.style.webkitTransform=t; wrap.style.transform=t;
+  wrap.style.left=(m*s)+'px'; wrap.style.top=Math.max(m*s,(h-hh*s)/2)+'px'; }
 function squares(){ if(window.CSS&&CSS.supports&&CSS.supports('aspect-ratio','1')) return;
   var cs=document.querySelectorAll('.cell'); for(var i=0;i<cs.length;i++) cs[i].style.height=''; 
   var w=cs[0]?cs[0].offsetWidth:0; if(w) for(var j=0;j<cs.length;j++) cs[j].style.height=w+'px'; }
-window.addEventListener('resize',squares);
-build(); render(); fillCfg(); renderPlayers(); squares(); setTimeout(squares,300);
+window.addEventListener('resize',fit); window.addEventListener('orientationchange',fit);
+build(); render(); fillCfg(); renderPlayers(); fit(); setTimeout(fit,300); setTimeout(fit,1200); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fit);
 if(window.speechSynthesis){ loadVoices(); speechSynthesis.onvoiceschanged=loadVoices; }
 /* demo para la captura: ?demo */
 if(location.search.indexOf('demo')>=0){ S=def(); [7,22,74,41,59,3,68,30,12,50,63,36,19,45,71,8,55,26,64,2].forEach(function(n){S.drawn.push(n)}); S.drawn.push(74); S.drawn.splice(2,1); S.players=[{name:'Mamá',wins:[1,4]},{name:'Papá',wins:[2]},{name:'Abuela Rosa',wins:[3]},{name:'Camila',wins:[]}]; S.round=5; render(); renderPlayers(); }
