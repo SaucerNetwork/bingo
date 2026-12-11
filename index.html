@@ -102,7 +102,7 @@ input[type=range]{accent-color:var(--acc2);width:150px}
 .pc .nm{font-weight:700;font-size:16px;overflow-wrap:anywhere;min-width:0;line-height:1.2}
 .pc .rd{font-size:12px;color:var(--muted);grid-column:2;min-width:0}
 .pc .xs{grid-row:1/3;grid-column:3;display:flex;gap:6px}
-.pc .xs button{width:30px;height:30px;border-radius:9px;border:2px solid var(--border);background:var(--card2);color:var(--muted);cursor:pointer;font-size:12px}
+.pc .xs button{width:38px;height:38px;border-radius:10px;border:2px solid var(--border);background:var(--card2);color:var(--muted);cursor:pointer;font-size:14px}
 .pc .xs button:hover{border-color:var(--acc2);color:#fff}
 .who{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-bottom:14px}
 .who .btn.sel{background:linear-gradient(135deg,#F59E2B,#F7BE4A);border-color:transparent;color:#3A1500}
@@ -196,6 +196,14 @@ input[type=range]{accent-color:var(--acc2);width:150px}
   <div class="wbtns">
     <button class="btn main" id="wNew" style="grid-column:auto"><i class="fa-solid fa-shuffle"></i> Nueva ronda (todas de nuevo)</button>
     <button class="btn" id="wKeep"><i class="fa-solid fa-forward"></i> Seguir con las mismas fichas</button>
+    <button class="btn" data-close>Cancelar</button>
+  </div>
+</div></div>
+<div class="modal" id="mDel"><div class="panel win">
+  <div class="ph"><h2>Quitar <b>jugador</b></h2><button class="ib" data-close><i class="fa-solid fa-xmark"></i></button></div>
+  <p id="dTxt"></p>
+  <div class="wbtns">
+    <button class="btn main" id="dYes" style="grid-column:auto"><i class="fa-solid fa-user-minus"></i> Sí, quitar</button>
     <button class="btn" data-close>Cancelar</button>
   </div>
 </div></div>
@@ -294,13 +302,15 @@ function renderPlayers(){ var L=$('plist'); L.innerHTML=''; var max=0; S.players
     var n=document.createElement('div'); n.className='nm'; n.textContent=p.name; d.appendChild(n);
     var x=document.createElement('div'); x.className='xs';
     var u=document.createElement('button'); u.title='Quitar la última victoria'; u.innerHTML='<i class="fa-solid fa-minus"></i>'; u.disabled=!p.wins.length; u.onclick=function(){ p.wins.pop(); save(); renderPlayers(); }; x.appendChild(u);
-    var r=document.createElement('button'); r.title='Quitar jugador'; r.innerHTML='<i class="fa-solid fa-xmark"></i>'; r.onclick=function(){ if(r.dataset.s!=='1'){ r.dataset.s='1'; r.style.color='#FF7A1A'; toast('Pulsa otra vez para quitar a '+p.name); setTimeout(function(){ r.dataset.s=''; r.style.color=''; },3000); return; } S.players.splice(i,1); save(); renderPlayers(); }; x.appendChild(r);
+    var r=document.createElement('button'); r.title='Quitar jugador'; r.innerHTML='<i class="fa-solid fa-xmark"></i>'; r.onclick=function(){ askDel(i); }; x.appendChild(r);
     d.appendChild(x);
     var w=document.createElement('div'); w.className='rd'; w.textContent=p.wins.length?'Rondas: '+p.wins.join(', '):'Aún sin victorias'; d.appendChild(w);
     L.appendChild(d); });
   $('pHint').textContent=S.players.length?'':'Escribe los nombres de quienes juegan. Cuando alguien gane, pulsa ¡Hay ganador! y elige quién.'; }
 function addPlayer(){ var v=$('pName').value.trim(); if(!v) return; if(S.players.some(function(p){return p.name.toLowerCase()===v.toLowerCase()})){ toast('Ese nombre ya está'); return; }
   S.players.push({name:v,wins:[]}); $('pName').value=''; save(); renderPlayers(); $('pName').focus(); }
+var delIdx=-1;
+function askDel(i){ delIdx=i; $('dTxt').textContent='¿Quitar a '+S.players[i].name+' del marcador?'; open('mDel'); }
 var selWin=-1;
 function openWin(){ selWin=-1; var w=$('who'); w.innerHTML='';
   S.players.forEach(function(p,i){ var b=document.createElement('button'); b.className='btn'; b.textContent=p.name; b.style.overflow='hidden'; b.onclick=function(){ selWin=(selWin===i?-1:i); Array.prototype.forEach.call(w.children,function(c,k){ c.classList.toggle('sel',k===selWin); }); }; w.appendChild(b); });
@@ -335,6 +345,7 @@ function fillCfg(){ var c=S.cfg; $('oVoice').checked=c.voice; $('oRec').checked=
 
 $('bDraw').onclick=draw; $('bRepeat').onclick=repeat; $('bUndo').onclick=undo; $('bAuto').onclick=toggleAuto;
 $('bNew').onclick=openWin;
+$('dYes').onclick=function(){ if(delIdx>=0){ S.players.splice(delIdx,1); delIdx=-1; save(); renderPlayers(); } closeAll(); };
 $('pAdd').onclick=addPlayer; $('pName').onkeydown=function(e){ if(e.key==='Enter') addPlayer(); };
 $('wNew').onclick=function(){ closeAll(); recordWin(); newRound(false); };
 $('wKeep').onclick=function(){ closeAll(); recordWin(); newRound(true); };
